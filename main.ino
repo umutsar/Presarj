@@ -7,16 +7,16 @@ const int ciftKontakCikis = 2;
 // SÜRELER
 // =====================================================
 
-const unsigned long SINYAL_DOGRULAMA_SURESI = 100;  // 100 ms
-const unsigned long PRESARJ_SURESI = 3000;          // 3 saniye
+const unsigned long SINYAL_DOGRULAMA_SURESI = 100;
+const unsigned long PRESARJ_SURESI = 3000;
 
 
 // =====================================================
 // KONTAK
 // =====================================================
 
-bool kontakAcikMi = false;       // Onaylanmış kontak durumu
-bool hamKontak = false;          // Anlık okunan kontak durumu
+bool kontakAcikMi = false;
+bool hamKontak = false;
 bool oncekiHamKontak = false;
 
 unsigned long kontakDegisimZamani = 0;
@@ -26,7 +26,7 @@ unsigned long kontakDegisimZamani = 0;
 // ŞARJ
 // =====================================================
 
-bool sarjOluyorMu = false;       // Onaylanmış şarj durumu
+bool sarjOluyorMu = false;
 bool hamSarj = false;
 bool oncekiHamSarj = false;
 
@@ -98,7 +98,6 @@ void kontakKontrol()
     if ((millis() - kontakDegisimZamani >= SINYAL_DOGRULAMA_SURESI) &&
         (kontakAcikMi != hamKontak))
     {
-        // Artık bu değişimi gerçek kabul ediyoruz
         bool eskiKontak = kontakAcikMi;
 
         kontakAcikMi = hamKontak;
@@ -167,7 +166,7 @@ void sarjKontrol()
 
 
     // ---------------------------------------------
-    // 100 ms boyunca değişmeden kaldı mı?
+    // 100 ms boyunca değişmeden kaldı mı kontrolü
     // ---------------------------------------------
 
     if ((millis() - sarjDegisimZamani >= SINYAL_DOGRULAMA_SURESI) &&
